@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - School Portal</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .dashboard-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .dashboard-header { background: linear-gradient(135deg, #42a5f5 0%, #478ed1 100%); color: white; padding: 30px; border-radius: 15px; margin-bottom: 30px; text-align: center; }
+        .dashboard-header h1 { margin: 0; font-size: 2.5em; font-weight: 300; }
+        .dashboard-header p { margin: 10px 0 0 0; opacity: 0.9; font-size: 1.1em; }
+        .student-info { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; text-align: center; }
+        .student-info h2 { margin: 0 0 10px 0; color: #333; }
+        .student-info p { margin: 5px 0; color: #666; }
+        .logout-btn { position: fixed; top: 20px; right: 20px; background: #ff4757; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: background 0.2s; }
+        .logout-btn:hover { background: #ff3742; }
+        .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .action-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; transition: all 0.2s; cursor: pointer; }
+        .action-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+        .action-icon { font-size: 3em; margin-bottom: 15px; color: #42a5f5; }
+        .action-title { font-size: 1.3em; font-weight: 600; margin-bottom: 10px; color: #333; }
+        .action-description { color: #666; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Student Dashboard</h1>
+            <p>Welcome to your student portal</p>
+        </div>
+        <div class="student-info">
+            <h2>Hello, <span id="studentName">Student</span>!</h2>
+            <p>Email: <span id="studentEmail">student@example.com</span></p>
+            <p>Role: <span id="studentRole">Student</span></p>
+        </div>
+        <div class="actions-grid">
+            <div class="action-card" onclick="viewAttendance()">
+                <div class="action-icon">📊</div>
+                <div class="action-title">View Attendance</div>
+                <div class="action-description">Check your attendance records</div>
+            </div>
+            <div class="action-card" onclick="viewFees()">
+                <div class="action-icon">💰</div>
+                <div class="action-title">View Fees</div>
+                <div class="action-description">See your fee status and history</div>
+            </div>
+            <div class="action-card" onclick="viewResults()">
+                <div class="action-icon">📈</div>
+                <div class="action-title">View Results</div>
+                <div class="action-description">See your academic results</div>
+            </div>
+            <div class="action-card" onclick="viewTimetable()">
+                <div class="action-icon">📅</div>
+                <div class="action-title">View Timetable</div>
+                <div class="action-description">Check your class timetable</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const studentName = sessionStorage.getItem('studentName');
+            const studentEmail = sessionStorage.getItem('studentEmail');
+            const studentRole = sessionStorage.getItem('studentRole');
+            if (!studentEmail) { window.location.href = '/'; return; }
+            document.getElementById('studentName').textContent = studentName || 'Student';
+            document.getElementById('studentEmail').textContent = studentEmail;
+            document.getElementById('studentRole').textContent = studentRole || 'Student';
+        });
+        function logout() { sessionStorage.clear(); window.location.href = '/'; }
+        function viewAttendance() { alert('Attendance feature coming soon!'); }
+        function viewFees() { alert('Fees feature coming soon!'); }
+        function viewResults() { alert('Results feature coming soon!'); }
+        function viewTimetable() { alert('Timetable feature coming soon!'); }
+    </script>
+</body>
+</html>
